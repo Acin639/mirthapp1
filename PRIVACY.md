@@ -1,0 +1,71 @@
+# Mirth Privacy Policy
+
+_Last updated November 2026_
+
+## The short version
+
+Mirth does not collect, sell or share your personal data. It has no accounts, advertising, analytics or crash reporting. The only thing it sends to the developer is a support message you choose to send. Your history, bookmarks, settings and downloads list stay on your device.
+
+## What Mirth stores on your device
+
+- Browsing history. Mirth deletes entries older than 90 days and never saves history for incognito tabs.
+- Bookmarks, folders and home-page shortcuts.
+- Your settings and the choices you make for individual sites, such as camera or location access.
+- Open tabs and their page previews, so Mirth can restore them when you reopen the app. Mirth never saves incognito tabs.
+- Site icons, and the cookies, site data and cache that web pages create through the browser engine.
+- A list of your downloads. The files themselves go to your Downloads folder.
+- Saved logins. Mirth stores the site address and username, and encrypts each password with a key that stays in the Android Keystore.
+
+You can delete all of this at any time in Settings > Privacy and security > Clear browsing data, or by uninstalling the app.
+
+If you export your settings (Settings > Advanced > Export settings), Mirth writes them, including your start page shortcuts and search engines, to a file in the place you choose. Mirth does not upload it and cannot delete it for you.
+
+## Network requests Mirth makes
+
+Besides loading the pages you ask for, Mirth makes these requests:
+- Search suggestions: as you type, Mirth sends your text to your search engine to fetch suggestions. Turn this off in Settings > General.
+- Site icons: Mirth may request /favicon.ico from a site on your home page.
+- Filter lists: Mirth downloads the ad and tracker lists you enable from their publishers about once a day.
+- Downloads you start.
+- Translation: when you choose Translate in the menu, Mirth opens the page through Google Translate, so Google receives the page address.
+- Support messages: see below.
+
+Each site, search engine and list host you contact can see your IP address and the usual information a browser sends, and applies its own privacy policy.
+
+## Components Mirth relies on
+
+Mirth shows web pages with Android System WebView, a Google component built on Chromium. WebView includes Safe Browsing, which can send partial, anonymised fingerprints of addresses to Google to warn you about dangerous sites. Mirth does not control this and adds no tracking of its own. Google's privacy policy covers that feature.
+
+## Permissions
+
+- Camera, microphone and location: Mirth uses these only when a website asks and you allow it. You can change each choice per site.
+- Notifications: show download progress.
+- Clipboard: when you open the address bar, Mirth reads the clipboard once to offer a “paste link” suggestion. Mirth does not store or send it. Android may show a notice when this happens.
+- Network state: lets Mirth show offline pages and retry when you reconnect.
+- Install apps: lets you open an app (APK) you downloaded. Android still asks you to allow it and to confirm each install.
+
+## Passwords
+
+When you sign in or sign up on a site, Mirth asks whether to save or update the login. It asks only after the sign-in works, and never in incognito tabs. Passwords stay on your device: Mirth does not sync, upload or share them. Mirth fills a saved login only after you tap its suggestion, and only on the exact site address where you saved it. If your device has a screen lock, Mirth asks for it before showing the password list, and hides that screen from screenshots and the recent-apps view. Passwords you copy leave the clipboard after a minute. If you export passwords, Mirth writes a plain-text CSV file to the place you choose and cannot protect it afterwards. You can turn saving and autofill off in Settings > Privacy and security, and delete saved logins at any time.
+
+## Support messages
+
+Settings > Support lets you send a message to the developer. Mirth sends it only when you tap Send. It includes your message, your email address if you enter one, and the Mirth and Android version numbers. Mirth delivers it through Web3Forms (web3forms.com), which forwards it by email and applies its own privacy policy. The developer uses it only to answer you and improve Mirth, and does not share it. To limit abuse, Mirth stores the time of your last message on your device and allows one message every 10 minutes.
+
+## Do Not Track and blocking
+
+When you enable it, Mirth sends the Do Not Track and Global Privacy Control signals. Sites can ignore them. Ad and tracker blocking is best-effort and cannot stop every form of tracking.
+
+## Incognito tabs
+
+Incognito tabs save no history, page previews or site choices. Mirth erases their cookies and site data when the last incognito tab closes. On devices whose WebView cannot keep that storage separate, incognito tabs share cookies with normal tabs, and Settings > Privacy and security tells you when that applies. Incognito does not hide your activity from websites, your network, your employer or your internet provider. Mirth keeps files you download and bookmarks you make.
+
+## Children
+
+Mirth is a general-purpose browser and is not directed at children.
+
+## Changes and questions
+
+When this policy changes, the new version ships with the app and the date above changes. For questions, use Settings > Support or contact the developer through the app's store page.
+
+This document mirrors the policy inside the app (Settings > Legal). You can also open an issue at https://github.com/arcbaseproject/Mirth/issues with questions.
