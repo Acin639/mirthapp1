@@ -18,6 +18,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Make Gradle wrapper executable
+        run: chmod +x ./gradlew
+
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -25,7 +28,6 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
 
-      # Accept SDK licences so Gradle can download the platform and build-tools it needs.
       - name: Accept Android SDK licences
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
 
@@ -38,12 +40,14 @@ jobs:
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
 
-  # The real-WebView tests need a device, so they run on a throwaway emulator.
   instrumentation:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x ./gradlew
 
       - uses: actions/setup-java@v6
         with:
