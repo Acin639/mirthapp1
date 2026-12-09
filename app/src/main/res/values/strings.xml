@@ -750,9 +750,7 @@ Each site, search engine and list host you contact can see your IP address and t
     <string name="already_have_account_sign_in">Already have an account? Sign in</string>
     <string name="sign_in_title">Sign in to Mirth Account</string>
     <string name="email">Email</string>
-    <string name="password">Password</string>
-    <string name="cancel">Cancel</string>
-    <string name="sign_in">Sign in</string>
+    
     <string name="premium_sites_on_sale">Premium sites on sale</string>
     <string name="you_selected_x_sites">You selected %1$d sites</string>
     <string name="total_price">Total: $%1$s</string>
