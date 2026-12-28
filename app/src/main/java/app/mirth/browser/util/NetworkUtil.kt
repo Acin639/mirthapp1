@@ -2,45 +2,84 @@ package app.mirth.browser.util
 
 import java.net.HttpURLConnection
 import java.net.URL
-import kotlin.coroutines.resumeWithException
-import kotlinx.coroutines.CoroutineExceptionHandler
+import org.json.JSONArray
+import org.json.JSONObject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 object NetworkUtil {
-    private val handler = CoroutineExceptionHandler { _, exception ->
-        // Log error silently or show snackbar
-    }
 
     suspend fun fetchStories(): List<String> {
         return withContext(Dispatchers.IO) {
+            var connection: HttpURLConnection? = null
+
             try {
                 val url = URL("https://api.actuallyrelevant.news/api/stories")
-                val connection = url.openConnection() as HttpURLConnection
+
+                connection = url.openConnection() as HttpURLConnection
                 connection.requestMethod = "GET"
                 connection.connectTimeout = 15000
                 connection.readTimeout = 15000
+                connection.setRequestProperty(
+                    "Accept",
+                    "application/json"
+                )
 
                 if (connection.responseCode == HttpURLConnection.HTTP_OK) {
-                    val input = connection.inputStream
-                    val response = String(input.bufferedReader().readText()).trim()
-                    // Parse simple JSON array of story titles/URLs
-                    // For now, return empty list if parsing fails
-                    try {
-                        // Simple parsing - extract titles from JSON array
-                        val stories = mutableListOf<String>()
-                        // Basic JSON parsing - this is simplified
-                        // In a full implementation, use Gson or similar
-                        stories
-                    } catch (e: Exception) {
-                        emptyList()
+
+                    val response = connection.inputStream
+                        .bufferedReader()
+                        .use { it.readText() }
+                        .trim()
+
+                    when {
+                        response.startsWith("[") -> {
+                            val array = JSONArray(response)
+
+                            (0 until array.length()).mapNotNull { i ->
+                                val item = array.opt(i)
+
+                                when (item) {
+                                    is String -> item
+                                    is JSONObject -> item.optString("title")
+                                        .takeIf { it.isNotBlank() }
+                                    else -> null
+                                }
+                            }
+                        }
+
+                        response.startsWith("{") -> {
+                            val json = JSONObject(response)
+                            val array = json.optJSONArray("stories")
+                                ?: json.optJSONArray("data")
+
+                            if (array != null) {
+                                (0 until array.length()).mapNotNull { i ->
+                                    val item = array.opt(i)
+
+                                    when (item) {
+                                        is String -> item
+                                        is JSONObject -> item.optString("title")
+                                            .takeIf { it.isNotBlank() }
+                                        else -> null
+                                    }
+                                }
+                            } else {
+                                emptyList()
+                            }
+                        }
+
+                        else -> emptyList()
                     }
+
                 } else {
                     emptyList()
                 }
+
             } catch (e: Exception) {
-                // Network error or parsing error
                 emptyList()
+            } finally {
+                connection?.disconnect()
             }
         }
     }
