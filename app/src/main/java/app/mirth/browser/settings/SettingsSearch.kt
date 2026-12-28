@@ -6,14 +6,24 @@ import androidx.annotation.StringRes
 import app.mirth.browser.settings.SettingsPage.*
 
 /**
- * One searchable setting. [path] is the pages to open, outermost first; [hint] holds extra words that should find it.
- * The title must match the row's title in the settings screens (SettingsIndexTest checks this).
+ * One searchable setting.
+ * [path] is the pages to open, outermost first.
+ * [hint] holds extra words that should find it.
+ *
+ * The title must match the row's title in the settings screens.
  */
-internal class SettingEntry(@StringRes val titleRes: Int, val path: List<SettingsPage>, val hint: String = "") {
+internal class SettingEntry(
+    @StringRes val titleRes: Int,
+    val path: List<SettingsPage>,
+    val hint: String = ""
+) {
     val title: String get() = str(titleRes)
+
     val where get() = path.joinToString(" › ") { it.title }
-    // Built on use, not when the index loads, so it follows the current language. The English hint words still match.
-    private val haystack get() = "$title $hint ${path.joinToString(" ") { it.title }}".lowercase()
+
+    private val haystack
+        get() = "$title $hint ${path.joinToString(" ") { it.title }}".lowercase()
+
     fun matches(words: List<String>) = words.all { it in haystack }
 }
 
@@ -31,15 +41,16 @@ internal val settingsIndex = listOf(
     SettingEntry(R.string.dynamic_colors, listOf(APPEARANCE), "wallpaper material you"),
     SettingEntry(R.string.toolbar_position, listOf(APPEARANCE), "address bar top bottom"),
     SettingEntry(R.string.start_page, listOf(APPEARANCE), "new tab home customize sections"),
+
     SettingEntry(R.string.show_title, listOf(APPEARANCE, START_PAGE), "wordmark name heading hide start page"),
     SettingEntry(R.string.search_box, listOf(APPEARANCE, START_PAGE), "start page hide search field"),
     SettingEntry(R.string.shortcuts, listOf(APPEARANCE, START_PAGE), "start page tiles hide"),
-    SettingEntry(R.string.frequently_visited, listOf(APPEARANCE, START_PAGE), "start page most visited hide"),
     SettingEntry(R.string.recently_visited, listOf(APPEARANCE, START_PAGE), "start page recent hide"),
     SettingEntry(R.string.background_shapes, listOf(APPEARANCE, START_PAGE), "start page ambient blobs motion hide"),
     SettingEntry(R.string.shortcut_columns, listOf(APPEARANCE, START_PAGE), "start page grid width"),
     SettingEntry(R.string.homepage_layout, listOf(APPEARANCE, START_PAGE), "home density compact comfortable"),
     SettingEntry(R.string.shortcut_appearance, listOf(APPEARANCE, START_PAGE), "icons shapes circles squircles"),
+
     SettingEntry(R.string.animations, listOf(APPEARANCE), "motion reduce"),
     SettingEntry(R.string.haptic_feedback, listOf(APPEARANCE), "vibration"),
     SettingEntry(R.string.page_text_size, listOf(APPEARANCE), "font zoom scale"),
@@ -77,11 +88,19 @@ internal val settingsIndex = listOf(
     SettingEntry(R.string.make_mirth_your_default_browser, listOf(ABOUT), "default browser role"),
     SettingEntry(R.string.support, listOf(SUPPORT), "feedback contact help bug report email"),
     SettingEntry(R.string.privacy_policy, listOf(PRIVACY_POLICY), "legal data"),
-    SettingEntry(R.string.terms_of_service, listOf(TERMS), "legal tos"),
+    SettingEntry(R.string.terms_of_service, listOf(TERMS), "legal tos")
 )
 
-/** Settings whose title or keywords contain every word of [query]; empty for a blank query. */
+/**
+ * Settings whose title or keywords contain every word of [query].
+ * Returns empty for a blank query.
+ */
 internal fun searchSettings(query: String): List<SettingEntry> {
     val words = query.lowercase().split(' ').filter(String::isNotBlank)
-    return if (words.isEmpty()) emptyList() else settingsIndex.filter { it.matches(words) }
+
+    return if (words.isEmpty()) {
+        emptyList()
+    } else {
+        settingsIndex.filter { it.matches(words) }
+    }
 }
