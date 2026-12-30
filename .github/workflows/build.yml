@@ -54,7 +54,7 @@ jobs:
             cat "$REPORT"
             echo "========== END OF LINT REPORT =========="
           else
-            echo "Lint report not found."
+            echo "Lint report not found"
           fi
 
       - name: Upload Android Lint report
