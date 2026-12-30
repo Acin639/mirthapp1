@@ -50,9 +50,7 @@ jobs:
           REPORT="app/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt"
 
           if [ -f "$REPORT" ]; then
-            echo "========== COMPLETE ANDROID LINT REPORT =========="
             cat "$REPORT"
-            echo "========== END OF LINT REPORT =========="
           else
             echo "Lint report not found"
           fi
@@ -114,10 +112,11 @@ jobs:
           arch: x86_64
           disable-animations: true
           script: ./gradlew --no-daemon :app:connectedDebugAndroidTest
-release:
+
+  release:
     name: Publish APK Download
     needs: build
-    if: always() && needs.build.result == 'success' && github.event_name == 'push'
+    if: github.event_name == 'push' && needs.build.result == 'success'
     runs-on: ubuntu-latest
 
     permissions:
@@ -137,7 +136,7 @@ release:
           name: Mirth Build ${{ github.run_number }}
           body: |
             Automatically generated Mirth Android APK.
-            
+
             Download app-debug.apk below.
           files: ./release/*.apk
           prerelease: true
