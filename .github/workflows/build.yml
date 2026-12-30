@@ -114,3 +114,30 @@ jobs:
           arch: x86_64
           disable-animations: true
           script: ./gradlew --no-daemon :app:connectedDebugAndroidTest
+release:
+    name: Publish APK Download
+    needs: build
+    if: always() && needs.build.result == 'success' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download APK artifact
+        uses: actions/download-artifact@v7
+        with:
+          name: eddy-debug-apk
+          path: ./release
+
+      - name: Publish APK Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: mirth-build-${{ github.run_number }}
+          name: Mirth Build ${{ github.run_number }}
+          body: |
+            Automatically generated Mirth Android APK.
+            
+            Download app-debug.apk below.
+          files: ./release/*.apk
+          prerelease: true
